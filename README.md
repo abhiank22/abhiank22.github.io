@@ -6,13 +6,14 @@ A dependency-free, responsive static site. Pages live in their respective direct
 
 ## Updating content
 
-- `index.html`: cover and selected work.
+- `index.html`: cover and career highlights.
 - `career/index.html`: experience, education, skills.
-- `projects/index.html`: verified project case studies.
 - `resume/index.html` and `assets/Abhilash-Ankola-Resume.pdf`: public resume; never add a private email address or phone number.
 - `about/index.html`, `contact/index.html`: biography and LinkedIn contact.
 - `assets/style.css`: shared color, typography and responsive layout.
-- `sitemap.xml`: update for new pages.
+- `sitemap.xml` and `robots.txt`: update when public URLs change.
+- `googlec0b25bf562c4e2e8.html`: Google Search Console ownership verification. Preserve this file.
+- Homepage and About page contain identity structured data (WebSite, Person and ProfilePage); preserve factual descriptions, canonical URLs and social preview metadata.
 
 Run locally with `python3 -m http.server 8000` from the repo root. Open http://127.0.0.1:8000. GitHub Pages deploys commits to the main branch. Preserve the CNAME file.
 
