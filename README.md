@@ -21,7 +21,7 @@ Project claims distinguish prototype functionality from verified user impact. Re
 
 ## Visual assets
 
-- The cover is the user’s supplied LinkedIn photograph with an AI-assisted attire edit (navy knit polo). The original attachment remains unchanged.
+- The cover is the user’s supplied LinkedIn photograph with an AI-assisted attire and background edit (navy knit polo and warm ivory-peach studio backdrop). The original attachment remains unchanged.
 - Duke University logo: [Wikimedia Commons file](https://commons.wikimedia.org/wiki/File:Duke_University_logo.svg), extracted from Duke University material; see [Duke brand guidelines](https://brand.duke.edu/logos/). The original artwork is retained without alteration.
 - Goldman Sachs logo: [Wikimedia Commons file](https://commons.wikimedia.org/wiki/File:Goldman_Sachs_logo.svg), sourced from Goldman Sachs’ published logo file. The original artwork is retained without alteration.
 - Marks identify education and previous employment; this personal website is not endorsed by either institution. The plain-text-oriented PDF resume is unchanged for recruiting systems.
