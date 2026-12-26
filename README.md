@@ -27,3 +27,9 @@ Project claims distinguish prototype functionality from verified user impact. Re
 - Manipal Institute of Technology emblem: isolated without redrawing from the [published institute wordmark](https://pimwp.s3-accelerate.amazonaws.com/2023/02/1580212114-2.jpg); the [university’s own accreditation document](https://compliance.manipal.edu/wp-content/uploads/naac24/Criteria-6/6-1-2/6_1_2_-Information-documents-in-support-of-the-case-study.pdf#page=6) corroborates the emblem.
 - Formula Manipal logo: team mark from the [official Formula Student Germany team listing](https://www.formulastudent.de/teams/fsc/details/tid/194); converted to PNG without redrawing.
 - Marks identify education, previous employment and student-team involvement; this personal website is not endorsed by these organizations. The plain-text-oriented PDF resume is unchanged for recruiting systems.
+
+## Quality checks
+
+The production site has no runtime JavaScript, external font downloads, tracking scripts, or build step. Run `python tests/check_site.py` for structural, link, asset, privacy, metadata and size-budget checks. Install `pypdf` for the PDF text check. The browser suite (`python tests/check_browser.py`) requires Playwright browsers and the axe-core test script via the `AXE_SCRIPT` environment variable. It tests Chromium, Firefox and WebKit at desktop and mobile widths, navigation, keyboard access, working images, PDF delivery, horizontal overflow and automated WCAG checks. These are test-only dependencies. The GitHub Actions workflow runs these checks on pushes and pull requests; it does not change the Pages deployment settings.
+
+External profiles are not gated on third-party HTTP statuses because services such as LinkedIn may require login or restrict automated traffic.
