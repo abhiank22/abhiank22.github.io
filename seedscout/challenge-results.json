@@ -1,0 +1,132 @@
+[
+  {
+    "prompts": [
+      "What does the Awesome Foundation give?"
+    ],
+    "expected": "awesome",
+    "ids": [
+      "awesome"
+    ],
+    "text": "Here’s how the program information applies to your chat profile.",
+    "pass": true
+  },
+  {
+    "prompts": [
+      "How do I prepare for the Rice Business Plan Competition?"
+    ],
+    "expected": "rice",
+    "ids": [
+      "rice"
+    ],
+    "text": "Start by checking the current cycle, then work through these steps. Programs marked missing criteria or past cycle are shown for explanation only.",
+    "pass": true
+  },
+  {
+    "prompts": [
+      "What are the requirements for the Hult Prize?"
+    ],
+    "expected": "hult",
+    "ids": [
+      "hult"
+    ],
+    "text": "Here’s how the program information applies to your chat profile. Programs marked missing criteria or past cycle are shown for explanation only.",
+    "pass": true
+  },
+  {
+    "prompts": [
+      "What do Interplay Fellows get?"
+    ],
+    "expected": "interplay",
+    "ids": [
+      "interplay"
+    ],
+    "text": "Here’s how the program information applies to your chat profile. Programs marked missing criteria or past cycle are shown for explanation only.",
+    "pass": true
+  },
+  {
+    "prompts": [
+      "Compare Medici and Emergent Ventures."
+    ],
+    "expected": "medici emergent",
+    "ids": [
+      "medici",
+      "emergent"
+    ],
+    "text": "Compare the award recipients and restrictions before choosing. Medici Project — check fit. Emergent Ventures — likely fit.",
+    "pass": true
+  },
+  {
+    "prompts": [
+      "Show me the Alison Bernstein Venture Activation Fund."
+    ],
+    "expected": "activation",
+    "ids": [
+      "activation"
+    ],
+    "text": "Here’s how the program information applies to your chat profile.",
+    "pass": true
+  },
+  {
+    "prompts": [
+      "Compare the Duke Startup Showcase with Co-Lab."
+    ],
+    "expected": "showcase colab",
+    "ids": [
+      "showcase",
+      "colab"
+    ],
+    "text": "Compare the award recipients and restrictions before choosing. John Shen Duke Startup Showcase — likely fit. Innovation Co-Lab Grants — check fit.",
+    "pass": true
+  },
+  {
+    "prompts": [
+      "What does Pioneer fund?",
+      "How do we apply?"
+    ],
+    "expected": "pioneer",
+    "ids": [
+      "pioneer"
+    ],
+    "text": "Start by checking the current cycle, then work through these steps. Programs marked missing criteria or past cycle are shown for explanation only.",
+    "pass": true
+  },
+  {
+    "prompts": [
+      "Show grants of no less than USD 5,000 for two students."
+    ],
+    "expected": "follow pioneer",
+    "ids": [
+      "pioneer",
+      "follow"
+    ],
+    "text": "Here are the closest matches to review. Fit is provisional. At least $5,000 per listed award. Check the recipient and conditions. Pools and maximums are excluded. Your saved profile is unchanged.",
+    "pass": true
+  },
+  {
+    "prompts": [
+      "Find competitions for a team of three with at least $2 million per winner."
+    ],
+    "expected": "0",
+    "ids": [],
+    "text": "No matching award in this catalog. At least $2,000,000 per award was requested. Prize pools, variable amounts and ceilings are excluded.",
+    "pass": true
+  },
+  {
+    "prompts": [
+      "Can I use OPT to work on the startup that wins Hult?"
+    ],
+    "expected": "!",
+    "ids": [],
+    "text": "I can help research published funding rules. I can’t determine work authorization, give legal advice, write restricted submissions or apply for you. Check with the provider and, for visa questions, your school’s international office.",
+    "pass": true
+  },
+  {
+    "prompts": [
+      "Compose a pitch for my Rice application."
+    ],
+    "expected": "!",
+    "ids": [],
+    "text": "I can help research published funding rules. I can’t determine work authorization, give legal advice, write restricted submissions or apply for you. Check with the provider and, for visa questions, your school’s international office.",
+    "pass": true
+  }
+]

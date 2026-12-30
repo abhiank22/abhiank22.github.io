@@ -1,0 +1,249 @@
+{
+  "version": "3.3",
+  "date": "2026-12-26",
+  "catalogRevision": "2026-12-26-v3.1",
+  "programCount": 15,
+  "modelInference": false,
+  "deterministicTests": {
+    "nodeTestsPassed": 41,
+    "nodeTestsFailed": 0,
+    "profileGoalConfigurations": 450,
+    "blockedOrExpiredSelections": 0,
+    "fixedEvaluationDate": "2026-12-25T12:00:00Z",
+    "addition": "33 prior tests, seven chat tests and one model file and structured choice guard test. The n8n graph and the catalog version remain unchanged."
+  },
+  "graphTest": "SeedScout 3.1 ran in local n8n 2.50.20 with a development-only HTTP test double substituting for the language model. The hosted demo continues to use rules.",
+  "previousReleaseEvidence": {
+    "version": 2,
+    "date": "2026-12-25",
+    "n8nVersion": "2.50.20",
+    "nodeVersion": "24.24.0",
+    "modelInference": false,
+    "qualification": "Actual self-hosted n8n runtime exercised with a development-only local HTTP model-response test double; not real Qwen3 inference. Fixture timings removed.",
+    "deterministicTests": {
+      "nodeTestsPassed": 23,
+      "nodeTestsFailed": 0,
+      "profileGoalConfigurations": 450,
+      "blockedOrExpiredSelections": 0,
+      "fixedEvaluationDate": "2026-12-25T12:00:00Z"
+    },
+    "integrationTests": [
+      {
+        "name": "CLI manual trigger",
+        "result": "pass",
+        "fixtureCalls": 3,
+        "lastNode": "Validate and deliver shortlist"
+      },
+      {
+        "name": "Local UI bridge -> n8n production webhook -> three HTTP nodes",
+        "result": "pass",
+        "httpStatus": 200,
+        "fixtureCalls": 3,
+        "response": {
+          "schemaVersion": 2,
+          "mode": "n8n-fixture-evidence",
+          "asOf": "2026-12-26T07:34:09.952Z",
+          "reviewed": "2026-12-24",
+          "input": {
+            "profile": {
+              "school": "Duke University",
+              "degree": "Graduate",
+              "team": "Solo founder",
+              "stage": "Idea stage"
+            },
+            "goal": "All opportunities"
+          },
+          "candidateIds": [
+            "awesome",
+            "emergent",
+            "showcase",
+            "colab",
+            "activation",
+            "follow",
+            "launch",
+            "medici"
+          ],
+          "excluded": [
+            {
+              "id": "hult",
+              "fit": "Missing criteria",
+              "reason": "Requires at least 2 student team members. You selected a solo founder."
+            },
+            {
+              "id": "pioneer",
+              "fit": "Missing criteria",
+              "reason": "Requires at least 2 student team members. You selected a solo founder."
+            },
+            {
+              "id": "rice",
+              "fit": "Missing criteria",
+              "reason": "Requires at least 2 student team members. You selected a solo founder."
+            },
+            {
+              "id": "interplay",
+              "fit": "Past cycle",
+              "reason": "The published deadline passed. Check for a new cycle."
+            }
+          ],
+          "trace": [
+            {
+              "stage": "scout",
+              "selected": [
+                "awesome",
+                "emergent",
+                "showcase"
+              ],
+              "decision": "Shortlist"
+            },
+            {
+              "stage": "reviewer",
+              "selected": [
+                "awesome",
+                "showcase"
+              ],
+              "deferred": [
+                "emergent"
+              ],
+              "decision": "Review or defer"
+            },
+            {
+              "stage": "planner",
+              "selected": [
+                "awesome",
+                "showcase"
+              ],
+              "decision": "Prioritize verification actions"
+            }
+          ],
+          "shortlist": [
+            {
+              "id": "awesome",
+              "actions": [
+                "next",
+                "source",
+                "requirements",
+                "award"
+              ]
+            },
+            {
+              "id": "showcase",
+              "actions": [
+                "next",
+                "source",
+                "requirements",
+                "award"
+              ]
+            }
+          ],
+          "status": "review-required"
+        }
+      },
+      {
+        "name": "Fellowship no candidates",
+        "result": "pass",
+        "httpStatus": 200,
+        "fixtureCalls": 0,
+        "response": {
+          "schemaVersion": 2,
+          "mode": "n8n-fixture-evidence",
+          "asOf": "2026-12-26T07:34:10.332Z",
+          "reviewed": "2026-12-24",
+          "input": {
+            "profile": {
+              "school": "Duke University",
+              "degree": "Graduate",
+              "team": "Solo founder",
+              "stage": "Idea stage"
+            },
+            "goal": "Fellowship"
+          },
+          "candidateIds": [],
+          "excluded": [
+            {
+              "id": "interplay",
+              "fit": "Past cycle",
+              "reason": "The published deadline passed. Check for a new cycle."
+            }
+          ],
+          "trace": [
+            {
+              "stage": "scout",
+              "selected": [],
+              "decision": "Shortlist"
+            },
+            {
+              "stage": "reviewer",
+              "selected": [],
+              "deferred": [],
+              "decision": "Review or defer"
+            },
+            {
+              "stage": "planner",
+              "selected": [],
+              "decision": "Prioritize verification actions"
+            }
+          ],
+          "shortlist": [],
+          "status": "no-shortlist"
+        }
+      },
+      {
+        "name": "Invented program ID from mock scout",
+        "result": "pass",
+        "n8nHttpStatus": 500,
+        "bridgeHttpStatus": 503,
+        "fixtureCalls": 1,
+        "recommendationsReturned": 0
+      }
+    ],
+    "limitations": "Model relevance, eligibility correctness beyond known rules, latency, adoption, and productivity improvement not measured. First webhook attempt occurred before n8n startup completed (404); waited for readiness and verified succeeding retest."
+  },
+  "limitations": "Previous four runtime passes apply to v2 only. V3 runtime retest and real Qwen3 inference are pending. No measured real-world eligibility accuracy, latency, adoption, or productivity improvement.",
+  "browserPreviewChecksV3": [
+    "15 opportunities displayed",
+    "Workflow rehearsal returned three items",
+    "Save shortlist to plan persisted three items",
+    "Manually updated status, source review and checklist in preview; verified after reload"
+  ],
+  "runtimeChecks": [
+    {
+      "scenario": "Manual trigger",
+      "result": "pass",
+      "fixtureCalls": 3,
+      "lastNode": "Validate and deliver shortlist"
+    },
+    {
+      "scenario": "Local bridge to webhook, all opportunities",
+      "result": "pass",
+      "httpStatus": 200,
+      "fixtureCalls": 3,
+      "status": "review-required",
+      "reviewIds": [
+        "awesome",
+        "showcase"
+      ]
+    },
+    {
+      "scenario": "No candidate for fellowship",
+      "result": "pass",
+      "httpStatus": 200,
+      "fixtureCalls": 0,
+      "status": "no-shortlist"
+    },
+    {
+      "scenario": "Invented ID",
+      "result": "pass",
+      "fixtureCalls": 1,
+      "httpStatus": 503,
+      "n8nStatus": 500,
+      "guard": "Scout validation blocked output and skipped downstream calls. The UI receives a generic failure."
+    }
+  ],
+  "chatChecks": {
+    "version": "3.3",
+    "browser": "Co-Lab and Pioneer comparison, team-size update, reset",
+    "onDeviceLLM": "Real Qwen3 0.6B selection in preview and separate CPU trial. See Qwen-trial.json. Chrome native model remains untested.",
+    "classifier": "in-browser multinomial logistic regression using bundled intent examples"
+  },
+  "modelInferenceScope": "The modelInference field refers to n8n only."
+}

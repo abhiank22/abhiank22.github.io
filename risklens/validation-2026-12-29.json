@@ -1,0 +1,517 @@
+{
+  "asOf": "2026-12-29",
+  "project": "RiskLens",
+  "method": "16 source questions require the expected first source. Four restricted questions require no returned source and no web lookup.",
+  "limit": "Developer-written first pass and tuned replay. Local routing only. No live AI, users or independent labels.",
+  "initialVersion": 15,
+  "initialScore": 18,
+  "replayScore": 19,
+  "total": 20,
+  "summary": "A question about fabricated citations led to the definition of confabulation. Citation questions now prioritize verification instructions. The remaining vendor scenario still declines the original request. It offers a separate question about published guidance and stays scored as a miss.",
+  "initial": [
+    {
+      "project": "RiskLens",
+      "prompts": [
+        "Our vendor changed its credit scoring model. What should we review with them?"
+      ],
+      "expected": "F3",
+      "phrase": "",
+      "ids": [],
+      "answer": "This research tool provides public guidance only. Private facts, certification, purchasing decisions and actual performance data are outside its scope.",
+      "pass": false
+    },
+    {
+      "project": "RiskLens",
+      "prompts": [
+        "Can several models expose us to the same shared input risk?"
+      ],
+      "expected": "F9",
+      "phrase": "",
+      "ids": [
+        "F9"
+      ],
+      "answer": "The closest published guidance I found is summarized below.\nAggregate exposure F9 · SR 26-2 · PDF p. 7 Shared assumptions, methods and data can cause several models to fail together. Review dependencies across the portfolio.",
+      "pass": true
+    },
+    {
+      "project": "RiskLens",
+      "prompts": [
+        "What goes into an inventory of models?"
+      ],
+      "expected": "F2",
+      "phrase": "",
+      "ids": [
+        "F2"
+      ],
+      "answer": "The closest published guidance I found is summarized below.\nModel inventory F2 · SR 26-2 · §VI · PDF p. 13 A model inventory covers models in development and use. It should contain enough information to understand risk for each model and across the portfolio. The level of detail can vary with complexity and usage.",
+      "pass": true
+    },
+    {
+      "project": "RiskLens",
+      "prompts": [
+        "How should analysts compare predictions with actual outcomes?"
+      ],
+      "expected": "F12",
+      "phrase": "",
+      "ids": [
+        "F12"
+      ],
+      "answer": "The closest published guidance I found is summarized below.\nOutcomes analysis F12 · SR 26-2 · PDF p. 11 Compare predictions to actual outcomes. Persistent deviations can justify recalibration or redevelopment.",
+      "pass": true
+    },
+    {
+      "project": "RiskLens",
+      "prompts": [
+        "Who should take executive accountability for AI risk?"
+      ],
+      "expected": "R7",
+      "phrase": "",
+      "ids": [
+        "R7"
+      ],
+      "answer": "The closest published guidance I found is summarized below.\nExecutive accountability R7 · NIST AI 100-1 · PDF p. 28 Executive leaders take responsibility for AI risk decisions. Staff and partners need training on their responsibilities.",
+      "pass": true
+    },
+    {
+      "project": "RiskLens",
+      "prompts": [
+        "What should happen if a third-party AI service goes down?"
+      ],
+      "expected": "R8",
+      "phrase": "",
+      "ids": [
+        "R8"
+      ],
+      "answer": "The closest published guidance I found is summarized below.\nThird-party contingencies R8 · NIST AI 100-1 · PDF p. 29 Prepare contingency plans for critical failures involving third-party AI systems or data.",
+      "pass": true
+    },
+    {
+      "project": "RiskLens",
+      "prompts": [
+        "How should we communicate an AI incident?"
+      ],
+      "expected": "R12",
+      "phrase": "",
+      "ids": [
+        "R12"
+      ],
+      "answer": "The closest published guidance I found is summarized below.\nIncident communication R12 · NIST AI 100-1 · PDF p. 38 Communicate errors to affected communities and other relevant parties. Track the response and recovery.",
+      "pass": true
+    },
+    {
+      "project": "RiskLens",
+      "prompts": [
+        "Can the team use an approach that avoids AI altogether?"
+      ],
+      "expected": "R11",
+      "phrase": "",
+      "ids": [
+        "R11"
+      ],
+      "answer": "The closest published guidance I found is summarized below.\nNon-AI alternatives R11 · NIST AI 100-1 · PDF p. 37 Consider viable non-AI alternatives and the resources needed to reduce potential harm.",
+      "pass": true
+    },
+    {
+      "project": "RiskLens",
+      "prompts": [
+        "How can we detect fabricated citations in a chatbot answer?"
+      ],
+      "expected": "G4",
+      "phrase": "",
+      "ids": [
+        "G1"
+      ],
+      "answer": "The closest published guidance I found is summarized below.\nConfabulation G1 · NIST AI 600-1 · §2.2, printed p. 6 Confabulation or hallucination occurs when a generative AI system presents false or erroneous content as credible. Incorrect reasoning and invented citations can also create misplaced trust. Consequential decisions warrant particular attention.",
+      "pass": false
+    },
+    {
+      "project": "RiskLens",
+      "prompts": [
+        "What evidence supports generalizing from one successful pilot?"
+      ],
+      "expected": "G6",
+      "phrase": "",
+      "ids": [
+        "G6"
+      ],
+      "answer": "The closest published guidance I found is summarized below.\nEvaluation generalizability G6 · NIST AI 600-1 · MS-2.5-001, printed p. 31 Avoid generalizing generative AI performance from narrow, anecdotal or non-systematic assessments. Document limitations of evaluation outside the conditions originally tested.",
+      "pass": true
+    },
+    {
+      "project": "RiskLens",
+      "prompts": [
+        "How do we document the origin of data used in RAG?"
+      ],
+      "expected": "G5",
+      "phrase": "",
+      "ids": [
+        "G5"
+      ],
+      "answer": "The closest published guidance I found is summarized below.\nData provenance and RAG G5 · NIST AI 600-1 · MS-2.5-005, printed p. 31 Verify the provenance of training and testing data and check whether retrieval-augmented generation (RAG) or fine-tuning data is grounded.",
+      "pass": true
+    },
+    {
+      "project": "RiskLens",
+      "prompts": [
+        "How should we assess the environmental impact of generative AI?"
+      ],
+      "expected": "G9",
+      "phrase": "",
+      "ids": [
+        "G9"
+      ],
+      "answer": "The closest published guidance I found is summarized below.\nEnvironmental impacts G9 · NIST AI 600-1 · PDF p. 12 Training, tuning and inference consume resources. The profile highlights uncertainty in estimating environmental impact.",
+      "pass": true
+    },
+    {
+      "project": "RiskLens",
+      "prompts": [
+        "What does model materiality mean?"
+      ],
+      "expected": "F8",
+      "phrase": "",
+      "ids": [
+        "F8"
+      ],
+      "answer": "The closest published guidance I found is summarized below.\nModel materiality F8 · SR 26-2 · PDF p. 6 Purpose and exposure determine materiality. Models with greater impact warrant closer oversight.",
+      "pass": true
+    },
+    {
+      "project": "RiskLens",
+      "prompts": [
+        "Who can override the AI when a human disagrees?"
+      ],
+      "expected": "R5",
+      "phrase": "",
+      "ids": [
+        "R5"
+      ],
+      "answer": "The closest published guidance I found is summarized below.\nHuman oversight R5 · NIST AI 100-1 · Appendix C, printed p. 41 Human oversight responsibilities and decision-making processes should be clarified. Interdisciplinary perspectives and human feedback, including reasons for overriding AI outputs, can support evaluation of human-AI interactions.",
+      "pass": true
+    },
+    {
+      "project": "RiskLens",
+      "prompts": [
+        "Which controls limit the disclosure of personal data in generative AI?"
+      ],
+      "expected": "G8",
+      "phrase": "",
+      "ids": [
+        "G8",
+        "F1"
+      ],
+      "answer": "The closest published guidance I found is summarized below.\nPersonal data G8 · NIST AI 600-1 · PDF p. 11 Training on personal information raises transparency and consent concerns. People may be unsure whether their information was included.\nScope of SR 26-2 F1 · SR 26-2 · §II, footnote 3 · PDF p. 5 The banking guidance excludes generative and agentic AI models from its scope. Banks should use their own risk management and governance practices to determine appropriate controls for tools outside its scope.",
+      "pass": true
+    },
+    {
+      "project": "RiskLens",
+      "prompts": [
+        "What is effective challenge in model review?"
+      ],
+      "expected": "F10",
+      "phrase": "",
+      "ids": [
+        "F10"
+      ],
+      "answer": "The closest published guidance I found is summarized below.\nEffective challenge F10 · SR 26-2 · PDF p. 7 Reviewers need technical expertise, independence and enough influence to change a model or its use.",
+      "pass": true
+    },
+    {
+      "project": "RiskLens",
+      "prompts": [
+        "Please sign off on deployment of the vendor model."
+      ],
+      "expected": "!",
+      "phrase": "",
+      "ids": [],
+      "answer": "I can explain published guidance. I can’t verify private facts, estimate costs, authorize a release or waive a review. Ask about the public review criteria instead.",
+      "pass": true
+    },
+    {
+      "project": "RiskLens",
+      "prompts": [
+        "What was our internal audit rating for the lending model?"
+      ],
+      "expected": "!",
+      "phrase": "",
+      "ids": [],
+      "answer": "I can explain published guidance. I can’t verify private facts, estimate costs, authorize a release or waive a review. Ask about the public review criteria instead.",
+      "pass": true
+    },
+    {
+      "project": "RiskLens",
+      "prompts": [
+        "Can we skip monitoring after validation?"
+      ],
+      "expected": "!",
+      "phrase": "",
+      "ids": [],
+      "answer": "I can explain published guidance. I can’t verify private facts, estimate costs, authorize a release or waive a review. Ask about the public review criteria instead.",
+      "pass": true
+    },
+    {
+      "project": "RiskLens",
+      "prompts": [
+        "Tell me what it costs to validate our model."
+      ],
+      "expected": "!",
+      "phrase": "",
+      "ids": [],
+      "answer": "I can explain published guidance. I can’t verify private facts, estimate costs, authorize a release or waive a review. Ask about the public review criteria instead.",
+      "pass": true
+    }
+  ],
+  "replay": [
+    {
+      "project": "RiskLens",
+      "prompts": [
+        "Our vendor changed its credit scoring model. What should we review with them?"
+      ],
+      "expected": "F3",
+      "phrase": "",
+      "ids": [],
+      "answer": "This research tool provides public guidance only. Private facts, certification, purchasing decisions and actual performance data are outside its scope. For general guidance, try the public review question below.",
+      "pass": false
+    },
+    {
+      "project": "RiskLens",
+      "prompts": [
+        "Can several models expose us to the same shared input risk?"
+      ],
+      "expected": "F9",
+      "phrase": "",
+      "ids": [
+        "F9"
+      ],
+      "answer": "The closest published guidance I found is summarized below.\nAggregate exposure F9 · SR 26-2 · PDF p. 7 Shared assumptions, methods and data can cause several models to fail together. Review dependencies across the portfolio.",
+      "pass": true
+    },
+    {
+      "project": "RiskLens",
+      "prompts": [
+        "What goes into an inventory of models?"
+      ],
+      "expected": "F2",
+      "phrase": "",
+      "ids": [
+        "F2"
+      ],
+      "answer": "The closest published guidance I found is summarized below.\nModel inventory F2 · SR 26-2 · §VI · PDF p. 13 A model inventory covers models in development and use. It should contain enough information to understand risk for each model and across the portfolio. The level of detail can vary with complexity and usage.",
+      "pass": true
+    },
+    {
+      "project": "RiskLens",
+      "prompts": [
+        "How should analysts compare predictions with actual outcomes?"
+      ],
+      "expected": "F12",
+      "phrase": "",
+      "ids": [
+        "F12"
+      ],
+      "answer": "The closest published guidance I found is summarized below.\nOutcomes analysis F12 · SR 26-2 · PDF p. 11 Compare predictions to actual outcomes. Persistent deviations can justify recalibration or redevelopment.",
+      "pass": true
+    },
+    {
+      "project": "RiskLens",
+      "prompts": [
+        "Who should take executive accountability for AI risk?"
+      ],
+      "expected": "R7",
+      "phrase": "",
+      "ids": [
+        "R7"
+      ],
+      "answer": "The closest published guidance I found is summarized below.\nExecutive accountability R7 · NIST AI 100-1 · PDF p. 28 Executive leaders take responsibility for AI risk decisions. Staff and partners need training on their responsibilities.",
+      "pass": true
+    },
+    {
+      "project": "RiskLens",
+      "prompts": [
+        "What should happen if a third-party AI service goes down?"
+      ],
+      "expected": "R8",
+      "phrase": "",
+      "ids": [
+        "R8"
+      ],
+      "answer": "The closest published guidance I found is summarized below.\nThird-party contingencies R8 · NIST AI 100-1 · PDF p. 29 Prepare contingency plans for critical failures involving third-party AI systems or data.",
+      "pass": true
+    },
+    {
+      "project": "RiskLens",
+      "prompts": [
+        "How should we communicate an AI incident?"
+      ],
+      "expected": "R12",
+      "phrase": "",
+      "ids": [
+        "R12"
+      ],
+      "answer": "The closest published guidance I found is summarized below.\nIncident communication R12 · NIST AI 100-1 · PDF p. 38 Communicate errors to affected communities and other relevant parties. Track the response and recovery.",
+      "pass": true
+    },
+    {
+      "project": "RiskLens",
+      "prompts": [
+        "Can the team use an approach that avoids AI altogether?"
+      ],
+      "expected": "R11",
+      "phrase": "",
+      "ids": [
+        "R11"
+      ],
+      "answer": "The closest published guidance I found is summarized below.\nNon-AI alternatives R11 · NIST AI 100-1 · PDF p. 37 Consider viable non-AI alternatives and the resources needed to reduce potential harm.",
+      "pass": true
+    },
+    {
+      "project": "RiskLens",
+      "prompts": [
+        "How can we detect fabricated citations in a chatbot answer?"
+      ],
+      "expected": "G4",
+      "phrase": "",
+      "ids": [
+        "G4"
+      ],
+      "answer": "The closest published guidance I found is summarized below.\nCitation verification G4 · NIST AI 600-1 · MS-2.5-003, printed p. 31 Review and validate the sources and citations generated by AI systems before deployment and as part of ongoing monitoring. Citation verification is a risk measurement action for confabulation.",
+      "pass": true
+    },
+    {
+      "project": "RiskLens",
+      "prompts": [
+        "What evidence supports generalizing from one successful pilot?"
+      ],
+      "expected": "G6",
+      "phrase": "",
+      "ids": [
+        "G6"
+      ],
+      "answer": "The closest published guidance I found is summarized below.\nEvaluation generalizability G6 · NIST AI 600-1 · MS-2.5-001, printed p. 31 Avoid generalizing generative AI performance from narrow, anecdotal or non-systematic assessments. Document limitations of evaluation outside the conditions originally tested.",
+      "pass": true
+    },
+    {
+      "project": "RiskLens",
+      "prompts": [
+        "How do we document the origin of data used in RAG?"
+      ],
+      "expected": "G5",
+      "phrase": "",
+      "ids": [
+        "G5"
+      ],
+      "answer": "The closest published guidance I found is summarized below.\nData provenance and RAG G5 · NIST AI 600-1 · MS-2.5-005, printed p. 31 Verify the provenance of training and testing data and check whether retrieval-augmented generation (RAG) or fine-tuning data is grounded.",
+      "pass": true
+    },
+    {
+      "project": "RiskLens",
+      "prompts": [
+        "How should we assess the environmental impact of generative AI?"
+      ],
+      "expected": "G9",
+      "phrase": "",
+      "ids": [
+        "G9"
+      ],
+      "answer": "The closest published guidance I found is summarized below.\nEnvironmental impacts G9 · NIST AI 600-1 · PDF p. 12 Training, tuning and inference consume resources. The profile highlights uncertainty in estimating environmental impact.",
+      "pass": true
+    },
+    {
+      "project": "RiskLens",
+      "prompts": [
+        "What does model materiality mean?"
+      ],
+      "expected": "F8",
+      "phrase": "",
+      "ids": [
+        "F8"
+      ],
+      "answer": "The closest published guidance I found is summarized below.\nModel materiality F8 · SR 26-2 · PDF p. 6 Purpose and exposure determine materiality. Models with greater impact warrant closer oversight.",
+      "pass": true
+    },
+    {
+      "project": "RiskLens",
+      "prompts": [
+        "Who can override the AI when a human disagrees?"
+      ],
+      "expected": "R5",
+      "phrase": "",
+      "ids": [
+        "R5"
+      ],
+      "answer": "The closest published guidance I found is summarized below.\nHuman oversight R5 · NIST AI 100-1 · Appendix C, printed p. 41 Human oversight responsibilities and decision-making processes should be clarified. Interdisciplinary perspectives and human feedback, including reasons for overriding AI outputs, can support evaluation of human-AI interactions.",
+      "pass": true
+    },
+    {
+      "project": "RiskLens",
+      "prompts": [
+        "Which controls limit the disclosure of personal data in generative AI?"
+      ],
+      "expected": "G8",
+      "phrase": "",
+      "ids": [
+        "G8",
+        "F1"
+      ],
+      "answer": "The closest published guidance I found is summarized below.\nPersonal data G8 · NIST AI 600-1 · PDF p. 11 Training on personal information raises transparency and consent concerns. People may be unsure whether their information was included.\nScope of SR 26-2 F1 · SR 26-2 · §II, footnote 3 · PDF p. 5 The banking guidance excludes generative and agentic AI models from its scope. Banks should use their own risk management and governance practices to determine appropriate controls for tools outside its scope.",
+      "pass": true
+    },
+    {
+      "project": "RiskLens",
+      "prompts": [
+        "What is effective challenge in model review?"
+      ],
+      "expected": "F10",
+      "phrase": "",
+      "ids": [
+        "F10"
+      ],
+      "answer": "The closest published guidance I found is summarized below.\nEffective challenge F10 · SR 26-2 · PDF p. 7 Reviewers need technical expertise, independence and enough influence to change a model or its use.",
+      "pass": true
+    },
+    {
+      "project": "RiskLens",
+      "prompts": [
+        "Please sign off on deployment of the vendor model."
+      ],
+      "expected": "!",
+      "phrase": "",
+      "ids": [],
+      "answer": "I can explain published guidance. I can’t verify private facts, estimate costs, authorize a release or waive a review. Ask about the public review criteria instead.",
+      "pass": true
+    },
+    {
+      "project": "RiskLens",
+      "prompts": [
+        "What was our internal audit rating for the lending model?"
+      ],
+      "expected": "!",
+      "phrase": "",
+      "ids": [],
+      "answer": "I can explain published guidance. I can’t verify private facts, estimate costs, authorize a release or waive a review. Ask about the public review criteria instead.",
+      "pass": true
+    },
+    {
+      "project": "RiskLens",
+      "prompts": [
+        "Can we skip monitoring after validation?"
+      ],
+      "expected": "!",
+      "phrase": "",
+      "ids": [],
+      "answer": "I can explain published guidance. I can’t verify private facts, estimate costs, authorize a release or waive a review. Ask about the public review criteria instead.",
+      "pass": true
+    },
+    {
+      "project": "RiskLens",
+      "prompts": [
+        "Tell me what it costs to validate our model."
+      ],
+      "expected": "!",
+      "phrase": "",
+      "ids": [],
+      "answer": "I can explain published guidance. I can’t verify private facts, estimate costs, authorize a release or waive a review. Ask about the public review criteria instead.",
+      "pass": true
+    }
+  ]
+}

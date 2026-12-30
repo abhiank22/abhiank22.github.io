@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-26",
+  "version": "3.3",
+  "model": "Qwen3-0.6B-Q4_K_M.gguf",
+  "sha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
+  "runtime": "node-llama-cpp 3.22.5, CPU, 4 threads, Node 24.24.0, 2048 context, temperature 0",
+  "interpretation": "Development smoke checks only. Validated means the action or evidence key was permitted. Relevance was not independently graded. Runtime excludes model startup and download. Browser measurements are separate.",
+  "calls": 6,
+  "valid": 6,
+  "skipped": 2,
+  "medianMs": 4379.0,
+  "rows": [
+    {
+      "kind": "seed",
+      "q": "Compare Co-Lab and Pioneer",
+      "ids": [
+        "colab",
+        "pioneer"
+      ],
+      "ran": true,
+      "ms": 5238,
+      "raw": "{\"id\":\"colab\",\"focus\":\"preparation\"}",
+      "res": "Innovation Co-Lab Grants — Prepare a brief timeline, technical goal and itemized budget for the spring cycle."
+    },
+    {
+      "kind": "seed",
+      "q": "Which competitions close soon?",
+      "ids": [
+        "showcase"
+      ],
+      "ran": true,
+      "ms": 3372,
+      "raw": "{\"id\":\"showcase\",\"focus\":\"timing\"}",
+      "res": "John Shen Duke Startup Showcase — Confirm the current cycle and cutoff directly with the provider."
+    },
+    {
+      "kind": "seed",
+      "q": "How do I apply for Awesome Foundation grants?",
+      "ids": [
+        "awesome"
+      ],
+      "ran": true,
+      "ms": 4416,
+      "raw": "{\"id\":\"awesome\",\"focus\":\"preparation\"}",
+      "res": "Awesome Foundation Grants — Choose a chapter and explain what a small grant would make possible for people there."
+    },
+    {
+      "kind": "seed",
+      "q": "What should I do next for the Duke Startup Showcase?",
+      "ids": [
+        "showcase"
+      ],
+      "ran": true,
+      "ms": 6286,
+      "raw": "{\"id\":\"showcase\",\"focus\":\"timing\"}",
+      "res": "John Shen Duke Startup Showcase — Confirm the current cycle and cutoff directly with the provider."
+    },
+    {
+      "kind": "seed",
+      "q": "Find grants for a solo founder",
+      "ids": [
+        "awesome",
+        "emergent",
+        "activation"
+      ],
+      "ran": true,
+      "ms": 4342,
+      "raw": "{\"id\":\"awesome\",\"focus\":\"timing\"}",
+      "res": "Awesome Foundation Grants — Confirm the current cycle and cutoff directly with the provider."
+    },
+    {
+      "kind": "seed",
+      "q": "How do I prepare for Co-Lab?",
+      "ids": [
+        "colab"
+      ],
+      "ran": true,
+      "ms": 4017,
+      "raw": "{\"id\":\"colab\",\"focus\":\"preparation\"}",
+      "res": "Innovation Co-Lab Grants — Prepare a brief timeline, technical goal and itemized budget for the spring cycle."
+    },
+    {
+      "kind": "seed",
+      "q": "What about an Emergent Ventures application?",
+      "ids": [
+        "emergent"
+      ],
+      "ran": false,
+      "ms": 0
+    },
+    {
+      "kind": "seed",
+      "q": "Am I eligible on an F-1 visa?",
+      "ids": [],
+      "ran": false,
+      "ms": 0
+    }
+  ],
+  "browserPreview": "One successful model selection using wllama 4.1.0 and locally served, verified model bytes. The external download path was not tested.",
+  "conditions": "Default Duke graduate solo founder at idea stage. Snapshot as of December 26. Emergent-only results and the visa question skipped the model. This test excludes standalone n8n."
+}

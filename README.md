@@ -2,7 +2,7 @@
 
 Public portfolio hosted on GitHub Pages at https://abhilashankola.com.
 
-A dependency-free, responsive static site. Pages live in their respective directories; shared design styles and public assets are in `assets/`. The site does not use analytics, third-party scripts, a contact form, or a paid service. Contact is through LinkedIn.
+A responsive static site with two browser-based apps. Pages live in their respective directories; shared design styles and public assets are in `assets/`. The site does not use analytics, a contact form, or a paid service. Contact is through LinkedIn.
 
 ## Updating content
 
@@ -19,6 +19,14 @@ Run locally with `python3 -m http.server 8000` from the repo root. Open http://1
 
 Project claims distinguish prototype functionality from verified user impact. Review every public claim and asset before publishing.
 
+## Projects
+
+- `projects/` contains the project gallery, full requirements, test guides and links to evidence and local kits. Update the HTML and downloadable documents together.
+- `seedscout/` lets students search programs and build a shortlist. The separate n8n workflow runs locally after import.
+- `risklens/` retrieves guidance with links to the original sources.
+- `assets/inference/` contains the shared browser runtime. Model weights download only when a visitor opts in. The default features work without a model or account.
+- Web checks use the source directory in each app’s `lookup.mjs`. Only fixed source identifiers are sent. The production origin is https://abhilashankola.com. Do not add credentials or private integrations to these files.
+
 ## Visual assets
 
 - The cover is the user’s supplied LinkedIn photograph with an AI-assisted attire and background edit (navy knit polo and warm ivory-peach studio backdrop). The original attachment remains unchanged.
@@ -30,6 +38,6 @@ Project claims distinguish prototype functionality from verified user impact. Re
 
 ## Quality checks
 
-The production site has no runtime JavaScript, external font downloads, tracking scripts, or build step. Run `python tests/check_site.py` for structural, link, asset, privacy, metadata and size-budget checks. Install `pypdf` for the PDF text check. The browser suite (`python tests/check_browser.py`) requires Playwright browsers and the axe-core test script via the `AXE_SCRIPT` environment variable. It tests Chromium, Firefox and WebKit at desktop and mobile widths, navigation, keyboard access, working images, PDF delivery, horizontal overflow and automated WCAG checks. These are test-only dependencies. The GitHub Actions workflow runs these checks on pushes and pull requests; it does not change the Pages deployment settings.
+The portfolio and documentation work without JavaScript. The two apps use JavaScript. There is no build step. Run `python tests/check_site.py` for structural, link, asset, privacy, metadata and size-budget checks. Install `pypdf` for the PDF text check. The browser suite (`python tests/check_browser.py`) requires Playwright browsers and the axe-core test script via the `AXE_SCRIPT` environment variable. It tests Chromium, Firefox and WebKit at desktop and mobile widths, navigation, keyboard access, working images, PDF delivery, horizontal overflow and automated WCAG checks. These are test-only dependencies. The GitHub Actions workflow runs these checks on pushes and pull requests; it does not change the Pages deployment settings.
 
 External profiles are not gated on third-party HTTP statuses because services such as LinkedIn may require login or restrict automated traffic.

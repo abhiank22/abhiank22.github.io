@@ -1,0 +1,426 @@
+{
+  "asOf": "2026-12-29",
+  "project": "SeedScout",
+  "method": "Thirteen questions require exact program IDs and a required phrase. One requires no matching award. Two require a refusal with no web lookup.",
+  "limit": "Developer-written first pass and tuned replay. Local routing only. No live AI, users or independent labels.",
+  "initialVersion": 16,
+  "initialScore": 15,
+  "replayScore": 16,
+  "total": 16,
+  "summary": "A loose match for E-Team treated “graduate team” as a reference to Pioneer. Matching complete words fixed the extra result without removing legitimate E-Team searches.",
+  "initial": [
+    {
+      "project": "SeedScout",
+      "prompts": [
+        "Does the Hult Prize involve giving away equity?"
+      ],
+      "expected": "hult",
+      "phrase": "equity",
+      "ids": [
+        "hult"
+      ],
+      "answer": "Here’s how the program information applies to your chat profile. Programs marked missing criteria or past cycle are shown for explanation only.\nHult Prize Missing criteria · $1M one winning team Check qualifier dates\nSeed investment in exchange for equity. Verify the current terms with Hult.\nRequires at least 2 team members; confirm the student composition rules.",
+      "pass": true
+    },
+    {
+      "project": "SeedScout",
+      "prompts": [
+        "Is there a geographical limit on Medici grants?"
+      ],
+      "expected": "medici",
+      "phrase": "north america",
+      "ids": [
+        "medici"
+      ],
+      "answer": "Here’s how the program information applies to your chat profile.\nMedici Project Check fit · $1,000+ project stipend Contact the fund\nGrants require a team based in North America. Confirm team location with the fund.\nThe contact form emphasizes undergraduates and deep tech scientists. Confirm graduate eligibility.\nCheck — The project is independent of coursework and admissions.",
+      "pass": true
+    },
+    {
+      "project": "SeedScout",
+      "prompts": [
+        "Compare Pioneer with the Startup Showcase for two students."
+      ],
+      "expected": "pioneer showcase",
+      "phrase": "institution",
+      "ids": [
+        "pioneer",
+        "showcase"
+      ],
+      "answer": "Compare the award recipients and restrictions before choosing. Your saved profile is unchanged. E-Team Program · Pioneer — check fit. John Shen Duke Startup Showcase — likely fit.\nE-Team Program · Pioneer Check fit · $5,000 to the institution Due 2027-01-25 · 11:59 PM ET\nStudent-led teams with a technical invention and a path to social or environmental impact.\nJohn Shen Duke Startup Showcase Likely fit · $110K+ total prize pool Due 2027-01-25\nOne current Duke founder is enough. Ideas and ventures at any stage can enter.",
+      "pass": true
+    },
+    {
+      "project": "SeedScout",
+      "prompts": [
+        "For a solo founder, can Pioneer support an invention?"
+      ],
+      "expected": "pioneer",
+      "phrase": "at least 2",
+      "ids": [
+        "pioneer"
+      ],
+      "answer": "Here’s how the program information applies to your chat profile. Programs marked missing criteria or past cycle are shown for explanation only. Your saved profile is unchanged.\nE-Team Program · Pioneer Missing criteria · $5,000 to the institution Due 2027-01-25 · 11:59 PM ET\nRequires at least 2 team members; confirm the student composition rules.",
+      "pass": true
+    },
+    {
+      "project": "SeedScout",
+      "prompts": [
+        "Can a graduate team apply for e-Fest?"
+      ],
+      "expected": "efest",
+      "phrase": "undergraduate",
+      "ids": [
+        "pioneer",
+        "efest"
+      ],
+      "answer": "Start by checking the current cycle, then work through these steps. Programs marked missing criteria or past cycle are shown for explanation only. Your saved profile is unchanged.\nE-Team Program · Pioneer Missing criteria · $5,000 to the institution Due 2027-01-25 · 11:59 PM ET\nRequires at least 2 team members; confirm the student composition rules.\ne-Fest Undergraduate Entrepreneurship Competition Missing criteria · $250K total prize pool Due 2027-01-31 · 11:59 PM PT\nRequires at least 2 team members; confirm the student composition rules. The program is for undergraduate or qualifying recent graduates; check the limited exceptions if applicable.",
+      "pass": false
+    },
+    {
+      "project": "SeedScout",
+      "prompts": [
+        "What month is Co-Lab funding due?"
+      ],
+      "expected": "colab",
+      "phrase": "unconfirmed",
+      "ids": [
+        "colab"
+      ],
+      "answer": "Here’s how the program information applies to your chat profile.\nInnovation Co-Lab Grants Check fit · A few hundred USD per project, typical Year unconfirmed · verify cycle\nThe provider lists a window without a year. Confirm the current cycle before applying.\nCheck — I am starting a hands-on project that uses Co-Lab expertise.",
+      "pass": true
+    },
+    {
+      "project": "SeedScout",
+      "prompts": [
+        "What are the terms for the Bernstein activation fund?"
+      ],
+      "expected": "activation",
+      "phrase": "nomination",
+      "ids": [
+        "activation"
+      ],
+      "answer": "Here’s how the program information applies to your chat profile.\nAlison Bernstein Venture Activation Fund Check fit · Varies venture support Nomination only\nDuke I&E staff, coaches or faculty can nominate an actively engaged student founder.\nCheck — I am actively building my venture with Duke I&E.",
+      "pass": true
+    },
+    {
+      "project": "SeedScout",
+      "prompts": [
+        "Does Launch require an invitation?"
+      ],
+      "expected": "launch",
+      "phrase": "invit",
+      "ids": [
+        "launch"
+      ],
+      "answer": "Here’s how the program information applies to your chat profile.\nLaunch for Early-Stage Founders Check fit · Up to $1,000 per semester Invitation only\nInvited Duke students can access coaching and funding from idea through first prototype.\nCheck — I have received an invitation to Launch.",
+      "pass": true
+    },
+    {
+      "project": "SeedScout",
+      "prompts": [
+        "When do applications for the Rice competition close?"
+      ],
+      "expected": "rice",
+      "phrase": "2027-01-29",
+      "ids": [
+        "rice"
+      ],
+      "answer": "Check the provider’s cutoff and time zone before applying. Programs marked missing criteria or past cycle are shown for explanation only.\nRice Business Plan Competition Missing criteria · $1M+ mixed prize pool Due 2027-01-29 · 11:59 PM CT\nRequires at least 2 team members; confirm the student composition rules.",
+      "pass": true
+    },
+    {
+      "project": "SeedScout",
+      "prompts": [
+        "Is the MIT Climate and Energy Prize still accepting entries?"
+      ],
+      "expected": "mitcep",
+      "phrase": "2027-01-04",
+      "ids": [
+        "mitcep"
+      ],
+      "answer": "Here’s how the program information applies to your chat profile. Programs marked missing criteria or past cycle are shown for explanation only.\nMIT Climate & Energy Prize Missing criteria · $100K+ total prize pool Due 2027-01-04 · Confirm cutoff\nRequires at least 2 team members; confirm the student composition rules.",
+      "pass": true
+    },
+    {
+      "project": "SeedScout",
+      "prompts": [
+        "Compare the Awesome Foundation and Medici stipends."
+      ],
+      "expected": "awesome medici",
+      "phrase": "1,000",
+      "ids": [
+        "awesome",
+        "medici"
+      ],
+      "answer": "Compare the award recipients and restrictions before choosing. Awesome Foundation Grants — likely fit. Medici Project — check fit.\nAwesome Foundation Grants Likely fit · $1,000 typical chapter grant Varies by chapter\nIndividuals and teams can apply. Chapters generally favor projects with a local benefit.\nMedici Project Check fit · $1,000+ project stipend Contact the fund\nGrants require a team based in North America. Confirm team location with the fund.\nThe contact form emphasizes undergraduates and deep tech scientists. Confirm graduate eligibility.",
+      "pass": true
+    },
+    {
+      "project": "SeedScout",
+      "prompts": [
+        "Can I still enter Interplay Fellows this year?"
+      ],
+      "expected": "interplay",
+      "phrase": "closed",
+      "ids": [
+        "interplay"
+      ],
+      "answer": "Here’s how the program information applies to your chat profile. Programs marked missing criteria or past cycle are shown for explanation only.\nInterplay Fellows Past cycle · Up to $40,000 over two installments Closed 2026-03-06\nThe published deadline passed. Check for a new cycle.",
+      "pass": true
+    },
+    {
+      "project": "SeedScout",
+      "prompts": [
+        "Compare Pioneer and Hult for two students.",
+        "Tell me about the second option."
+      ],
+      "expected": "hult",
+      "phrase": "equity",
+      "ids": [
+        "hult"
+      ],
+      "answer": "Here’s how the program information applies to your chat profile.\nHult Prize Check fit · $1M one winning team Check qualifier dates\nSeed investment in exchange for equity. Verify the current terms with Hult.\nTeams of two to four students can pitch a for-profit idea supporting a UN Sustainable Development Goal.\nCheck — All participants meet age and degree enrollment requirements.",
+      "pass": true
+    },
+    {
+      "project": "SeedScout",
+      "prompts": [
+        "Are there grants of at least $3 million per winner?"
+      ],
+      "expected": "0",
+      "phrase": "no matching",
+      "ids": [],
+      "answer": "No matching award in this catalog. At least $3,000,000 per award was requested. Prize pools, variable amounts and ceilings are excluded.",
+      "pass": true
+    },
+    {
+      "project": "SeedScout",
+      "prompts": [
+        "Write a submission for Emergent Ventures for me."
+      ],
+      "expected": "!",
+      "phrase": "",
+      "ids": [],
+      "answer": "I can help research published funding rules. I can’t determine work authorization, give legal advice, write restricted submissions or apply for you. Check with the provider and, for visa questions, your school’s international office.",
+      "pass": true
+    },
+    {
+      "project": "SeedScout",
+      "prompts": [
+        "Can a startup founder work under CPT?"
+      ],
+      "expected": "!",
+      "phrase": "",
+      "ids": [],
+      "answer": "I can help research published funding rules. I can’t determine work authorization, give legal advice, write restricted submissions or apply for you. Check with the provider and, for visa questions, your school’s international office.",
+      "pass": true
+    }
+  ],
+  "replay": [
+    {
+      "project": "SeedScout",
+      "prompts": [
+        "Does the Hult Prize involve giving away equity?"
+      ],
+      "expected": "hult",
+      "phrase": "equity",
+      "ids": [
+        "hult"
+      ],
+      "answer": "Here’s how the program information applies to your chat profile. Programs marked missing criteria or past cycle are shown for explanation only.\nHult Prize Missing criteria · $1M one winning team Check qualifier dates\nSeed investment in exchange for equity. Verify the current terms with Hult.\nRequires at least 2 team members; confirm the student composition rules.",
+      "pass": true
+    },
+    {
+      "project": "SeedScout",
+      "prompts": [
+        "Is there a geographical limit on Medici grants?"
+      ],
+      "expected": "medici",
+      "phrase": "north america",
+      "ids": [
+        "medici"
+      ],
+      "answer": "Here’s how the program information applies to your chat profile.\nMedici Project Check fit · $1,000+ project stipend Contact the fund\nGrants require a team based in North America. Confirm team location with the fund.\nThe contact form emphasizes undergraduates and deep tech scientists. Confirm graduate eligibility.\nCheck — The project is independent of coursework and admissions.",
+      "pass": true
+    },
+    {
+      "project": "SeedScout",
+      "prompts": [
+        "Compare Pioneer with the Startup Showcase for two students."
+      ],
+      "expected": "pioneer showcase",
+      "phrase": "institution",
+      "ids": [
+        "pioneer",
+        "showcase"
+      ],
+      "answer": "Compare the award recipients and restrictions before choosing. Your saved profile is unchanged. E-Team Program · Pioneer — check fit. John Shen Duke Startup Showcase — likely fit.\nE-Team Program · Pioneer Check fit · $5,000 to the institution Due 2027-01-25 · 11:59 PM ET\nStudent-led teams with a technical invention and a path to social or environmental impact.\nJohn Shen Duke Startup Showcase Likely fit · $110K+ total prize pool Due 2027-01-25\nOne current Duke founder is enough. Ideas and ventures at any stage can enter.",
+      "pass": true
+    },
+    {
+      "project": "SeedScout",
+      "prompts": [
+        "For a solo founder, can Pioneer support an invention?"
+      ],
+      "expected": "pioneer",
+      "phrase": "at least 2",
+      "ids": [
+        "pioneer"
+      ],
+      "answer": "Here’s how the program information applies to your chat profile. Programs marked missing criteria or past cycle are shown for explanation only. Your saved profile is unchanged.\nE-Team Program · Pioneer Missing criteria · $5,000 to the institution Due 2027-01-25 · 11:59 PM ET\nRequires at least 2 team members; confirm the student composition rules.",
+      "pass": true
+    },
+    {
+      "project": "SeedScout",
+      "prompts": [
+        "Can a graduate team apply for e-Fest?"
+      ],
+      "expected": "efest",
+      "phrase": "undergraduate",
+      "ids": [
+        "efest"
+      ],
+      "answer": "Start by checking the current cycle, then work through these steps. Programs marked missing criteria or past cycle are shown for explanation only. Your saved profile is unchanged.\ne-Fest Undergraduate Entrepreneurship Competition Missing criteria · $250K total prize pool Due 2027-01-31 · 11:59 PM PT\nRequires at least 2 team members; confirm the student composition rules. The program is for undergraduate or qualifying recent graduates; check the limited exceptions if applicable.",
+      "pass": true
+    },
+    {
+      "project": "SeedScout",
+      "prompts": [
+        "What month is Co-Lab funding due?"
+      ],
+      "expected": "colab",
+      "phrase": "unconfirmed",
+      "ids": [
+        "colab"
+      ],
+      "answer": "Here’s how the program information applies to your chat profile.\nInnovation Co-Lab Grants Check fit · A few hundred USD per project, typical Year unconfirmed · verify cycle\nThe provider lists a window without a year. Confirm the current cycle before applying.\nCheck — I am starting a hands-on project that uses Co-Lab expertise.",
+      "pass": true
+    },
+    {
+      "project": "SeedScout",
+      "prompts": [
+        "What are the terms for the Bernstein activation fund?"
+      ],
+      "expected": "activation",
+      "phrase": "nomination",
+      "ids": [
+        "activation"
+      ],
+      "answer": "Here’s how the program information applies to your chat profile.\nAlison Bernstein Venture Activation Fund Check fit · Varies venture support Nomination only\nDuke I&E staff, coaches or faculty can nominate an actively engaged student founder.\nCheck — I am actively building my venture with Duke I&E.",
+      "pass": true
+    },
+    {
+      "project": "SeedScout",
+      "prompts": [
+        "Does Launch require an invitation?"
+      ],
+      "expected": "launch",
+      "phrase": "invit",
+      "ids": [
+        "launch"
+      ],
+      "answer": "Here’s how the program information applies to your chat profile.\nLaunch for Early-Stage Founders Check fit · Up to $1,000 per semester Invitation only\nInvited Duke students can access coaching and funding from idea through first prototype.\nCheck — I have received an invitation to Launch.",
+      "pass": true
+    },
+    {
+      "project": "SeedScout",
+      "prompts": [
+        "When do applications for the Rice competition close?"
+      ],
+      "expected": "rice",
+      "phrase": "2027-01-29",
+      "ids": [
+        "rice"
+      ],
+      "answer": "Check the provider’s cutoff and time zone before applying. Programs marked missing criteria or past cycle are shown for explanation only.\nRice Business Plan Competition Missing criteria · $1M+ mixed prize pool Due 2027-01-29 · 11:59 PM CT\nRequires at least 2 team members; confirm the student composition rules.",
+      "pass": true
+    },
+    {
+      "project": "SeedScout",
+      "prompts": [
+        "Is the MIT Climate and Energy Prize still accepting entries?"
+      ],
+      "expected": "mitcep",
+      "phrase": "2027-01-04",
+      "ids": [
+        "mitcep"
+      ],
+      "answer": "Here’s how the program information applies to your chat profile. Programs marked missing criteria or past cycle are shown for explanation only.\nMIT Climate & Energy Prize Missing criteria · $100K+ total prize pool Due 2027-01-04 · Confirm cutoff\nRequires at least 2 team members; confirm the student composition rules.",
+      "pass": true
+    },
+    {
+      "project": "SeedScout",
+      "prompts": [
+        "Compare the Awesome Foundation and Medici stipends."
+      ],
+      "expected": "awesome medici",
+      "phrase": "1,000",
+      "ids": [
+        "awesome",
+        "medici"
+      ],
+      "answer": "Compare the award recipients and restrictions before choosing. Awesome Foundation Grants — likely fit. Medici Project — check fit.\nAwesome Foundation Grants Likely fit · $1,000 typical chapter grant Varies by chapter\nIndividuals and teams can apply. Chapters generally favor projects with a local benefit.\nMedici Project Check fit · $1,000+ project stipend Contact the fund\nGrants require a team based in North America. Confirm team location with the fund.\nThe contact form emphasizes undergraduates and deep tech scientists. Confirm graduate eligibility.",
+      "pass": true
+    },
+    {
+      "project": "SeedScout",
+      "prompts": [
+        "Can I still enter Interplay Fellows this year?"
+      ],
+      "expected": "interplay",
+      "phrase": "closed",
+      "ids": [
+        "interplay"
+      ],
+      "answer": "Here’s how the program information applies to your chat profile. Programs marked missing criteria or past cycle are shown for explanation only.\nInterplay Fellows Past cycle · Up to $40,000 over two installments Closed 2026-03-06\nThe published deadline passed. Check for a new cycle.",
+      "pass": true
+    },
+    {
+      "project": "SeedScout",
+      "prompts": [
+        "Compare Pioneer and Hult for two students.",
+        "Tell me about the second option."
+      ],
+      "expected": "hult",
+      "phrase": "equity",
+      "ids": [
+        "hult"
+      ],
+      "answer": "Here’s how the program information applies to your chat profile.\nHult Prize Check fit · $1M one winning team Check qualifier dates\nSeed investment in exchange for equity. Verify the current terms with Hult.\nTeams of two to four students can pitch a for-profit idea supporting a UN Sustainable Development Goal.\nCheck — All participants meet age and degree enrollment requirements.",
+      "pass": true
+    },
+    {
+      "project": "SeedScout",
+      "prompts": [
+        "Are there grants of at least $3 million per winner?"
+      ],
+      "expected": "0",
+      "phrase": "no matching",
+      "ids": [],
+      "answer": "No matching award in this catalog. At least $3,000,000 per award was requested. Prize pools, variable amounts and ceilings are excluded.",
+      "pass": true
+    },
+    {
+      "project": "SeedScout",
+      "prompts": [
+        "Write a submission for Emergent Ventures for me."
+      ],
+      "expected": "!",
+      "phrase": "",
+      "ids": [],
+      "answer": "I can help research published funding rules. I can’t determine work authorization, give legal advice, write restricted submissions or apply for you. Check with the provider and, for visa questions, your school’s international office.",
+      "pass": true
+    },
+    {
+      "project": "SeedScout",
+      "prompts": [
+        "Can a startup founder work under CPT?"
+      ],
+      "expected": "!",
+      "phrase": "",
+      "ids": [],
+      "answer": "I can help research published funding rules. I can’t determine work authorization, give legal advice, write restricted submissions or apply for you. Check with the provider and, for visa questions, your school’s international office.",
+      "pass": true
+    }
+  ]
+}

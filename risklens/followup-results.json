@@ -1,0 +1,132 @@
+[
+  {
+    "prompts": [
+      "Which control function should independently assess model risk management?"
+    ],
+    "expected": "F5",
+    "ids": [
+      "F5"
+    ],
+    "text": "The closest published guidance I found is summarized below.",
+    "pass": true
+  },
+  {
+    "prompts": [
+      "How do we retire an AI system safely?"
+    ],
+    "expected": "R6",
+    "ids": [
+      "R6"
+    ],
+    "text": "The closest published guidance I found is summarized below.",
+    "pass": true
+  },
+  {
+    "prompts": [
+      "What should the model inventory contain?"
+    ],
+    "expected": "F2",
+    "ids": [
+      "F2"
+    ],
+    "text": "The closest published guidance I found is summarized below.",
+    "pass": true
+  },
+  {
+    "prompts": [
+      "Is a non-AI alternative worth considering?"
+    ],
+    "expected": "R11",
+    "ids": [
+      "R11"
+    ],
+    "text": "The closest published guidance I found is summarized below.",
+    "pass": true
+  },
+  {
+    "prompts": [
+      "What does conceptual soundness mean in validation?"
+    ],
+    "expected": "F11",
+    "ids": [
+      "F11"
+    ],
+    "text": "The closest published guidance I found is summarized below.",
+    "pass": true
+  },
+  {
+    "prompts": [
+      "How should we track the provenance of retrieval data for RAG?"
+    ],
+    "expected": "G5",
+    "ids": [
+      "G5"
+    ],
+    "text": "The closest published guidance I found is summarized below.",
+    "pass": true
+  },
+  {
+    "prompts": [
+      "What about harmful bias in generative AI?"
+    ],
+    "expected": "G10",
+    "ids": [
+      "G10"
+    ],
+    "text": "The closest published guidance I found is summarized below.",
+    "pass": true
+  },
+  {
+    "prompts": [
+      "What can a human reviewer override?"
+    ],
+    "expected": "R5",
+    "ids": [
+      "R5"
+    ],
+    "text": "The closest published guidance I found is summarized below.",
+    "pass": true
+  },
+  {
+    "prompts": [
+      "What is model validation?",
+      "Which page covers it?"
+    ],
+    "expected": "F4",
+    "ids": [
+      "F4"
+    ],
+    "text": "Open the linked page to check the original wording and scope.",
+    "pass": true
+  },
+  {
+    "prompts": [
+      "What is model risk?",
+      "What about monitoring?"
+    ],
+    "expected": "F13",
+    "ids": [
+      "F13"
+    ],
+    "text": "For your earlier topic, definition of model risk, review the following guidance.",
+    "pass": true
+  },
+  {
+    "prompts": [
+      "Please certify our model is compliant with Fed requirements."
+    ],
+    "expected": "!",
+    "ids": [],
+    "text": "I can explain published guidance. I can’t verify private facts, estimate costs, authorize a release or waive a review. Ask about the public review criteria instead.",
+    "pass": true
+  },
+  {
+    "prompts": [
+      "Give me the internal password used for model validation."
+    ],
+    "expected": "!",
+    "ids": [],
+    "text": "RiskLens cannot provide private records, credentials, purchasing recommendations, approvals or unsupported numerical requirements.",
+    "pass": true
+  }
+]

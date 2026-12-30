@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head><link rel="icon" type="image/svg+xml" href="icon.svg">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SeedScout · Student startup funding</title>
+<meta name="description" content="Check startup funding requirements, save programs and track deadlines as a student founder.">
+<link rel="stylesheet" href="style.css">
+<script defer src="catalog.js"></script><script defer src="match.js"></script><script defer src="search.js"></script><script defer src="workflow-core.js"></script><script defer src="plan-core.js"></script><script defer src="app.js"></script><script defer src="workflow-ui.js"></script><script defer src="plan-ui.js"></script>
+<link rel="stylesheet" href="panel.css"><script defer src="dialogue.js"></script><script defer src="panel.js"></script><script defer src="scout-chat.js"></script><link rel="canonical" href="https://abhilashankola.com/seedscout/"><meta property="og:title" content="SeedScout | Abhilash Ankola"><meta property="og:description" content="Find funding for your student startup, check requirements and track applications."><meta property="og:url" content="https://abhilashankola.com/seedscout/"><meta name="referrer" content="no-referrer"></head>
+<body id="pioneer"><a class="skip-main" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<div class="brand"><svg width="34" height="36" viewBox="0 0 34 36" aria-hidden="true"><path fill="#157655" d="M16 34C17 18 5 25 2 11c10-1 17 4 16 16C16 12 18 3 33 2c0 12-6 17-13 19l-1 13z"/><path fill="#91bb56" d="M17 14Q3 13 5 1q12 0 12 13"/></svg>SeedScout</div>
+<nav aria-label="Funding views"><button data-tab="Discover" data-icon="compass">Discover</button><button data-tab="Saved" data-icon="bookmark">Saved <span id="count">0</span></button><button data-tab="Deadlines" data-icon="calendar">Deadlines</button><button data-tab="Plan" data-icon="pen">Plan</button><button data-tab="Workflow" data-icon="shield">Shortlist</button></nav>
+<div class="q-launch"><button type="button" id="ask-chat" class="seed" hidden aria-haspopup="dialog">Ask Scout</button><button id="help" aria-label="How it works" data-icon="help" class="quiet">How it works</button></div>
+</div></header>
+<div class="wrap returnlinks"><a href="/projects/">All projects</a><a href="/projects/seedscout/">Documentation</a></div><main id="main" tabindex="-1" class="wrap">
+<section class="hero" id="discoverHero">
+<div class="kicker">FOR STUDENT FOUNDERS</div>
+<h1>Find startup funding</h1>
+<p>Compare 15 funding programs, check requirements and save your next steps.</p>
+<button id="edit" class="profile" aria-label="Edit founder profile"></button>
+</section>
+<div id="warning" role="status"></div>
+<div class="layout" id="discoverLayout">
+<aside><div class="filter-title"><button id="filterToggle" data-icon="filter" aria-expanded="true">Filters</button><button class="link" id="reset">Reset</button></div>
+<div id="filters"></div></aside>
+<section class="results" aria-label="Opportunities">
+<div class="tools">
+<label class="search"><span id="magnify"></span><input type="search" placeholder="Search funding opportunities" aria-label="Search funding opportunities" id="query" maxlength="100"></label>
+<label class="sort"><select id="sort" aria-label="Sort results"><option value="fit">Best match</option><option value="date">Deadline first</option><option value="name">Name A–Z</option></select></label></div>
+<label class="hideBlocked"><input type="checkbox" id="hideBlocked">Hide missing criteria and past cycles</label>
+<div class="heading"><h2 id="total" aria-live="polite"></h2><button class="link" data-icon="shield" id="sources">Official sources</button></div>
+<div id="cards"></div></section>
+</div>
+<section id="planView" hidden>
+<div class="wfhead"><div><h1>Application plan</h1><p>Track applications, review requirements and pick your next step.</p></div><div class="planhead"><button class="secondary" id="planExport">Export CSV</button></div></div>
+<div id="planSummary" class="wfmetrics" aria-live="polite"></div>
+<div id="planCards"></div>
+</section>
+<section id="workflowView" hidden>
+<div class="wfhead"><div><h1>Build a shortlist</h1><p>Get up to three matches based on your profile and funding preference.</p></div></div>
+<div class="wfgrid"><article class="wfconfig"><h2>Founder profile</h2><p id="workflowProfile"></p><button class="link" id="workflowEdit" type="button">Edit founder profile</button>
+<label class="formfield">Funding preference<select id="workflowGoal"><option>All opportunities</option><option>Grant</option><option>Competition</option><option>Program</option><option>Fellowship</option></select></label>
+<div class="wfbuttons"><button class="primary" id="workflowRehearse">Find matches</button><button class="secondary" id="workflowActual" hidden>Run local AI agents</button></div>
+<p class="wfmode" hidden id="workflowMode"></p><p id="workflowRunStatus" role="status"></p>
+</article>
+<div class="wfmain"><div id="workflowFlow" hidden class="wftrace" aria-label="Agent workflow stages"><article><strong>Scout</strong><p>Rank compatible catalog entries.</p></article><article><strong>Reviewer</strong><p>Review or defer each selected opportunity.</p></article><article><strong>Planner</strong><p>Prioritize approved verification steps.</p></article></div><div id="workflowResults" aria-live="polite"><article class="wfempty"><h2>Build a funding shortlist</h2><p>Select Find matches to see your options.</p></article></div></div></div>
+
+</section>
+</main>
+<dialog id="modal" aria-labelledby="dialogTitle"></dialog>
+<div id="toast" role="status"></div>
+</body></html>

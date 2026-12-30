@@ -1,0 +1,589 @@
+{
+  "date": "2026-12-29",
+  "n8n": "2.50.20",
+  "node": "24.24.0",
+  "model": "Qwen3-0.6B-Q4_K_M",
+  "runtime": "node-llama-cpp 3.22.5 on CPU",
+  "method": "Local webhook through result validation. Excludes service and model startup. Each baseline is the rules shortlist for the same profile. Records are synthetic. No independent relevance review.",
+  "preflight": "Separate runtime isolation initially prevented localhost access. The workflow and model then ran in the same environment.",
+  "batches": [
+    {
+      "setup": "Full request context, up to three selections, four CPU threads. A 185 s timeout left the adapter busy and subsequent attempts returned errors. Only completed model responses are recorded.",
+      "runs": [
+        {
+          "input": {
+            "profile": {
+              "school": "Duke University",
+              "degree": "Graduate",
+              "stage": "Idea stage",
+              "team": "Solo founder"
+            },
+            "goal": "Fellowship"
+          },
+          "result": {
+            "http": 200,
+            "mode": "n8n-no-model",
+            "shortlist": []
+          },
+          "ms": 1652,
+          "calls": [],
+          "baseline": []
+        },
+        {
+          "input": {
+            "profile": {
+              "school": "Duke University",
+              "degree": "Graduate",
+              "stage": "Idea stage",
+              "team": "Solo founder"
+            },
+            "goal": "Grant"
+          },
+          "result": {
+            "error": "TimeoutError"
+          },
+          "ms": 185016,
+          "calls": [
+            {
+              "stage": "Scout",
+              "ms": 49441,
+              "content": "{\"ids\":[\"emergent\",\"activation\",\"follow\"]}"
+            },
+            {
+              "stage": "Reviewer",
+              "ms": 69585,
+              "content": "{\"decisions\": [{\"id\":\"emergent\",\"decision\":\"review\"},{\"id\":\"activation\",\"decision\":\"review\"},{\"id\":\"follow\",\"decision\":\"defer\"}]}"
+            }
+          ],
+          "baseline": [
+            "awesome",
+            "emergent",
+            "activation"
+          ]
+        },
+        {
+          "input": {
+            "profile": {
+              "school": "Duke University",
+              "degree": "Graduate",
+              "stage": "Idea stage",
+              "team": "2 students"
+            },
+            "goal": "Competition"
+          },
+          "result": {
+            "http": 500
+          },
+          "ms": 1160,
+          "calls": [],
+          "baseline": [
+            "showcase",
+            "hult",
+            "mitcep"
+          ]
+        },
+        {
+          "input": {
+            "profile": {
+              "school": "Duke University",
+              "degree": "Graduate",
+              "stage": "Idea stage",
+              "team": "Solo founder"
+            },
+            "goal": "Program"
+          },
+          "result": {
+            "http": 500
+          },
+          "ms": 348,
+          "calls": [],
+          "baseline": [
+            "launch",
+            "melissa"
+          ]
+        },
+        {
+          "input": {
+            "profile": {
+              "school": "Duke University",
+              "degree": "Graduate",
+              "stage": "Idea stage",
+              "team": "Solo founder"
+            },
+            "goal": "All opportunities"
+          },
+          "result": {
+            "http": 500
+          },
+          "ms": 311,
+          "calls": [],
+          "baseline": [
+            "awesome",
+            "emergent",
+            "showcase"
+          ]
+        }
+      ]
+    },
+    {
+      "setup": "One-program context, two threads, 2048 tokens. The planner generated an invalid placeholder after full deferral. Validation blocked both cases.",
+      "runs": [
+        {
+          "input": {
+            "profile": {
+              "school": "Duke University",
+              "degree": "Graduate",
+              "stage": "Idea stage",
+              "team": "Solo founder"
+            },
+            "goal": "Fellowship"
+          },
+          "result": {
+            "http": 200,
+            "mode": "n8n-no-model",
+            "shortlist": []
+          },
+          "ms": 1698,
+          "calls": [],
+          "baseline": []
+        },
+        {
+          "input": {
+            "profile": {
+              "school": "Duke University",
+              "degree": "Graduate",
+              "stage": "Idea stage",
+              "team": "Solo founder"
+            },
+            "goal": "Grant"
+          },
+          "result": {
+            "http": 500
+          },
+          "ms": 37101,
+          "calls": [
+            {
+              "stage": "Scout",
+              "ms": 10962,
+              "content": "{\"ids\":[\"emergent\"]}"
+            },
+            {
+              "stage": "Reviewer",
+              "ms": 7176,
+              "content": "{\"decisions\":[{\"id\":\"emergent\",\"decision\":\"defer\"}]}"
+            },
+            {
+              "stage": "Planner",
+              "ms": 17778,
+              "content": "{\n    \"plans\": [\n        {\n            \"id\": \"__none__\",\n            \"actions\": [\n                \"award\"\n            ]\n        }\n    ]\n}"
+            }
+          ],
+          "baseline": [
+            "awesome",
+            "emergent",
+            "activation"
+          ]
+        },
+        {
+          "input": {
+            "profile": {
+              "school": "Duke University",
+              "degree": "Graduate",
+              "stage": "Idea stage",
+              "team": "2 students"
+            },
+            "goal": "Competition"
+          },
+          "result": {
+            "http": 500
+          },
+          "ms": 40824,
+          "calls": [
+            {
+              "stage": "Scout",
+              "ms": 6363,
+              "content": "{\"ids\":[\"showcase\"]}"
+            },
+            {
+              "stage": "Reviewer",
+              "ms": 10121,
+              "content": "{\"decisions\":[{\"id\":\"showcase\",\"decision\":\"defer\"}]}"
+            },
+            {
+              "stage": "Planner",
+              "ms": 23486,
+              "content": "{\n    \"plans\": [\n        {\n            \"id\": \"__none__\",\n            \"actions\": [\n                \"award\"\n            ]\n        }\n    ]\n}"
+            }
+          ],
+          "baseline": [
+            "showcase",
+            "hult",
+            "mitcep"
+          ]
+        }
+      ]
+    },
+    {
+      "setup": "Bypass downstream roles on empty picks. All four nonempty cases were deferred. The fellowship case needed no model.",
+      "runs": [
+        {
+          "input": {
+            "profile": {
+              "school": "Duke University",
+              "degree": "Graduate",
+              "stage": "Idea stage",
+              "team": "Solo founder"
+            },
+            "goal": "Fellowship"
+          },
+          "result": {
+            "http": 200,
+            "mode": "n8n-no-model",
+            "shortlist": []
+          },
+          "ms": 601,
+          "calls": [],
+          "baseline": []
+        },
+        {
+          "input": {
+            "profile": {
+              "school": "Duke University",
+              "degree": "Graduate",
+              "stage": "Idea stage",
+              "team": "Solo founder"
+            },
+            "goal": "Grant"
+          },
+          "result": {
+            "http": 200,
+            "mode": "n8n-local-model",
+            "shortlist": []
+          },
+          "ms": 12599,
+          "calls": [
+            {
+              "stage": "Scout",
+              "ms": 5885,
+              "content": "{\"ids\":[\"emergent\"]}"
+            },
+            {
+              "stage": "Reviewer",
+              "ms": 5937,
+              "content": "{\"decisions\":[{\"id\":\"emergent\",\"decision\":\"defer\"}]}"
+            }
+          ],
+          "baseline": [
+            "awesome",
+            "emergent",
+            "activation"
+          ]
+        },
+        {
+          "input": {
+            "profile": {
+              "school": "Duke University",
+              "degree": "Graduate",
+              "stage": "Idea stage",
+              "team": "2 students"
+            },
+            "goal": "Competition"
+          },
+          "result": {
+            "http": 200,
+            "mode": "n8n-local-model",
+            "shortlist": []
+          },
+          "ms": 15710,
+          "calls": [
+            {
+              "stage": "Scout",
+              "ms": 6905,
+              "content": "{\"ids\":[\"showcase\"]}"
+            },
+            {
+              "stage": "Reviewer",
+              "ms": 8233,
+              "content": "{\"decisions\":[{\"id\":\"showcase\",\"decision\":\"defer\"}]}"
+            }
+          ],
+          "baseline": [
+            "showcase",
+            "hult",
+            "mitcep"
+          ]
+        },
+        {
+          "input": {
+            "profile": {
+              "school": "Duke University",
+              "degree": "Graduate",
+              "stage": "Idea stage",
+              "team": "Solo founder"
+            },
+            "goal": "Program"
+          },
+          "result": {
+            "http": 200,
+            "mode": "n8n-local-model",
+            "shortlist": []
+          },
+          "ms": 12169,
+          "calls": [
+            {
+              "stage": "Scout",
+              "ms": 3590,
+              "content": "{\"ids\":[\"launch\"]}"
+            },
+            {
+              "stage": "Reviewer",
+              "ms": 7871,
+              "content": "{\"decisions\":[{\"id\":\"launch\",\"decision\":\"defer\"}]}"
+            }
+          ],
+          "baseline": [
+            "launch",
+            "melissa"
+          ]
+        },
+        {
+          "input": {
+            "profile": {
+              "school": "Duke University",
+              "degree": "Graduate",
+              "stage": "Idea stage",
+              "team": "Solo founder"
+            },
+            "goal": "All opportunities"
+          },
+          "result": {
+            "http": 200,
+            "mode": "n8n-local-model",
+            "shortlist": []
+          },
+          "ms": 14901,
+          "calls": [
+            {
+              "stage": "Scout",
+              "ms": 8734,
+              "content": "{\"ids\":[\"emergent\"]}"
+            },
+            {
+              "stage": "Reviewer",
+              "ms": 5774,
+              "content": "{\"decisions\":[{\"id\":\"emergent\",\"decision\":\"defer\"}]}"
+            }
+          ],
+          "baseline": [
+            "awesome",
+            "emergent",
+            "showcase"
+          ]
+        }
+      ]
+    },
+    {
+      "setup": "Keep the gates. Add fit and reasons to the reviewer and distinguish research from eligibility. One selection, one planner action, two threads, 2048 tokens, temperature zero. Fourth case uses two students.",
+      "runs": [
+        {
+          "input": {
+            "profile": {
+              "school": "Duke University",
+              "degree": "Graduate",
+              "stage": "Idea stage",
+              "team": "Solo founder"
+            },
+            "goal": "Grant"
+          },
+          "result": {
+            "http": 200,
+            "mode": "n8n-local-model",
+            "shortlist": [
+              {
+                "id": "emergent",
+                "actions": [
+                  "source",
+                  "requirements",
+                  "award",
+                  "policy",
+                  "next"
+                ]
+              }
+            ]
+          },
+          "ms": 37810,
+          "calls": [
+            {
+              "stage": "Scout",
+              "ms": 6383,
+              "content": "{\"ids\":[\"emergent\"]}"
+            },
+            {
+              "stage": "Reviewer",
+              "ms": 6110,
+              "content": "{\"decisions\":[{\"id\":\"emergent\",\"decision\":\"review\"}]}"
+            },
+            {
+              "stage": "Planner",
+              "ms": 23191,
+              "content": "{\n    \"plans\": [\n        {\n            \"id\": \"emergent\",\n            \"actions\": [\n                \"source\"\n            ]\n        }\n    ]\n}"
+            }
+          ],
+          "baseline": [
+            "awesome",
+            "emergent",
+            "activation"
+          ]
+        },
+        {
+          "input": {
+            "profile": {
+              "school": "Duke University",
+              "degree": "Graduate",
+              "stage": "Idea stage",
+              "team": "2 students"
+            },
+            "goal": "Competition"
+          },
+          "result": {
+            "http": 200,
+            "mode": "n8n-local-model",
+            "shortlist": [
+              {
+                "id": "showcase",
+                "actions": [
+                  "source",
+                  "requirements",
+                  "award",
+                  "next"
+                ]
+              }
+            ]
+          },
+          "ms": 34002,
+          "calls": [
+            {
+              "stage": "Scout",
+              "ms": 6017,
+              "content": "{\"ids\":[\"showcase\"]}"
+            },
+            {
+              "stage": "Reviewer",
+              "ms": 7698,
+              "content": "{\"decisions\":[{\"id\":\"showcase\",\"decision\":\"review\" }]}"
+            },
+            {
+              "stage": "Planner",
+              "ms": 19625,
+              "content": "{\n    \"plans\": [\n        {\n            \"id\": \"showcase\",\n            \"actions\": [\n                \"source\"\n            ]\n        }\n    ]\n}"
+            }
+          ],
+          "baseline": [
+            "showcase",
+            "hult",
+            "mitcep"
+          ]
+        },
+        {
+          "input": {
+            "profile": {
+              "school": "Duke University",
+              "degree": "Graduate",
+              "stage": "Idea stage",
+              "team": "Solo founder"
+            },
+            "goal": "Program"
+          },
+          "result": {
+            "http": 200,
+            "mode": "n8n-local-model",
+            "shortlist": [
+              {
+                "id": "launch",
+                "actions": [
+                  "source",
+                  "requirements",
+                  "award",
+                  "next"
+                ]
+              }
+            ]
+          },
+          "ms": 31315,
+          "calls": [
+            {
+              "stage": "Scout",
+              "ms": 3900,
+              "content": "{\"ids\":[\"launch\"]}"
+            },
+            {
+              "stage": "Reviewer",
+              "ms": 6325,
+              "content": "{\"decisions\":[{\"id\":\"launch\",\"decision\":\"review\"}]}"
+            },
+            {
+              "stage": "Planner",
+              "ms": 20377,
+              "content": "{\n    \"plans\": [\n        {\n            \"id\": \"launch\",\n            \"actions\": [\n                \"source\"\n            ]\n        }\n    ]\n}"
+            }
+          ],
+          "baseline": [
+            "launch",
+            "melissa"
+          ]
+        },
+        {
+          "input": {
+            "profile": {
+              "school": "Duke University",
+              "degree": "Graduate",
+              "stage": "Idea stage",
+              "team": "2 students"
+            },
+            "goal": "All opportunities"
+          },
+          "result": {
+            "http": 200,
+            "mode": "n8n-local-model",
+            "shortlist": [
+              {
+                "id": "emergent",
+                "actions": [
+                  "source",
+                  "requirements",
+                  "award",
+                  "policy",
+                  "next"
+                ]
+              }
+            ]
+          },
+          "ms": 33230,
+          "calls": [
+            {
+              "stage": "Scout",
+              "ms": 10271,
+              "content": "{\"ids\":[\"emergent\"]}"
+            },
+            {
+              "stage": "Reviewer",
+              "ms": 5488,
+              "content": "{\"decisions\":[{\"id\":\"emergent\",\"decision\":\"review\" }]}"
+            },
+            {
+              "stage": "Planner",
+              "ms": 17013,
+              "content": "{\n    \"plans\": [\n        {\n            \"id\": \"emergent\",\n            \"actions\": [\n                \"source\"\n            ]\n        }\n    ]\n}"
+            }
+          ],
+          "baseline": [
+            "awesome",
+            "emergent",
+            "showcase"
+          ]
+        }
+      ],
+      "medianMs": 33616.0
+    }
+  ]
+}

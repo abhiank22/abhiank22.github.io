@@ -1,0 +1,97 @@
+{
+  "asOf": "2026-12-29",
+  "scope": "Selected provider terms and deadlines. Current availability and individual eligibility require provider review.",
+  "records": [
+    {
+      "id": "showcase",
+      "provider": "John Shen Duke Startup Showcase",
+      "source": "https://entrepreneurship.duke.edu/programs/duke-startup-showcase/duke-startup-showcase-current-students/",
+      "check": "January 25, 2027 deadline. The stated funding covers multiple prizes."
+    },
+    {
+      "id": "colab",
+      "provider": "Innovation Co-Lab Grants",
+      "source": "https://colab.duke.edu/grants/",
+      "check": "Spring dates omit the year. Confirm the cycle before scheduling."
+    },
+    {
+      "id": "awesome",
+      "provider": "Awesome Foundation Grants",
+      "source": "https://www.awesomefoundation.org/en/faq",
+      "check": "Chapter rules and award timing vary."
+    },
+    {
+      "id": "emergent",
+      "provider": "Emergent Ventures",
+      "source": "https://www.mercatus.org/emergent-ventures",
+      "check": "Application writing is restricted. Limit AI use to proofreading."
+    },
+    {
+      "id": "launch",
+      "provider": "Launch for Early-Stage Founders",
+      "source": "https://entrepreneurship.duke.edu/startup-support/launch-early-stage-founders/",
+      "check": "Invitation required. The listed funding is a ceiling."
+    },
+    {
+      "id": "activation",
+      "provider": "Alison Bernstein Venture Activation Fund",
+      "source": "https://entrepreneurship.duke.edu/resource/alison-bernstein-venture-activation-fund/",
+      "check": "Nomination required through Duke I&E."
+    },
+    {
+      "id": "medici",
+      "provider": "Medici Project",
+      "source": "https://1517fund.com/medici",
+      "check": "The fund limits grants to teams based in North America. A school location alone does not establish team location."
+    },
+    {
+      "id": "pioneer",
+      "provider": "E-Team Program · Pioneer",
+      "source": "https://venturewell.org/student-grants/e-team-guidelines/",
+      "check": "January 25, 2027 deadline. Review the applicant AI policy and confirm the institutional recipient."
+    },
+    {
+      "id": "rice",
+      "provider": "Rice Business Plan Competition",
+      "source": "https://rbpc.rice.edu/eligibility",
+      "check": "January 29, 2027 deadline. The page mixes years elsewhere. Use current competition rules."
+    },
+    {
+      "id": "hult",
+      "provider": "Hult Prize",
+      "source": "https://www.hultprize.org/how-it-works",
+      "check": "Equity investment for the winner. Confirm the agreement and qualifying route."
+    },
+    {
+      "id": "follow",
+      "provider": "Follow on Funding Award",
+      "source": "https://entrepreneurship.duke.edu/resource/follow-funding-award/",
+      "check": "Prior participation in an advanced Duke I&E program is a condition."
+    },
+    {
+      "id": "interplay",
+      "provider": "Interplay Fellows",
+      "source": "https://entrepreneurship.duke.edu/resource/interplay-fellows/",
+      "check": "The listed March 6, 2026 cycle is past. Confirm a future intake."
+    },
+    {
+      "id": "mitcep",
+      "provider": "MIT Climate & Energy Prize",
+      "source": "https://cep.mit.edu/eligibility",
+      "check": "January 4, 2027 regular application deadline appears on the application page. Verify team and capital limits.",
+      "dates": "https://cep.mit.edu/apply"
+    },
+    {
+      "id": "efest",
+      "provider": "e-Fest Undergraduate Entrepreneurship Competition",
+      "source": "https://efest.biz/compete/rules",
+      "check": "January 31, 2027 deadline. Check student status, team size, advisor and original-work rules."
+    },
+    {
+      "id": "melissa",
+      "provider": "Melissa & Doug Entrepreneurs",
+      "source": "https://entrepreneurship.duke.edu/melissa-doug/",
+      "check": "Expense funding depends on progress. Verify intake dates. The provider page was available through indexed text only."
+    }
+  ]
+}

@@ -9,7 +9,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 AXE = Path(os.environ['AXE_SCRIPT'])
-ROUTES = ['/', '/career/', '/resume/', '/about/', '/contact/']
+ROUTES = ['/', '/career/', '/resume/', '/about/', '/contact/', '/projects/', '/projects/seedscout/', '/projects/risklens/']
 SIZES = {'chromium': [(320,720),(390,844),(768,1024),(1440,900)],
          'firefox': [(390,844),(1440,900)],
          'webkit': [(390,844),(1440,900)]}

@@ -9,7 +9,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 DOMAIN = 'https://abhilashankola.com'
-ROUTES = ['/', '/career/', '/resume/', '/about/', '/contact/']
+ROUTES = ['/', '/career/', '/resume/', '/about/', '/contact/', '/projects/', '/projects/seedscout/', '/projects/risklens/']
 PAGES = [ROOT / route.strip('/') / 'index.html' for route in ROUTES]
 ERROR = ROOT / '404.html'
 PRIVATE = re.compile(r'mailto:|tel:|[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}|\b(?:\+?1[ .-]?)?\(?\d{3}\)?[ .-]\d{3}[ .-]\d{4}\b', re.I)
@@ -36,7 +36,7 @@ def check():
     assert verification.read_text().strip() == 'google-site-verification: '+verification.name
     ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
     urls = ET.parse(ROOT / 'sitemap.xml').findall('s:url/s:loc', ns)
-    assert [el.text for el in urls] == [DOMAIN + route for route in ROUTES]
+    assert [el.text for el in urls] == [DOMAIN + route for route in ROUTES + ['/seedscout/', '/risklens/']]
     assert 'Sitemap: '+DOMAIN+'/sitemap.xml' in (ROOT/'robots.txt').read_text()
     assert 'Disallow: /\n' not in (ROOT/'robots.txt').read_text()
     titles, descriptions = [], []
@@ -50,7 +50,7 @@ def check():
         assert all(v == 1 for v in Counter(ids).values()), file
         assert 'main' in ids and doc.where('main')[0].get('tabindex') == '-1', file
         assert not PRIVATE.search(s), ('Possible contact disclosure',file)
-        assert not re.search(r'SeedScout|/projects/|Attire and background digitally edited|class="foot-note"',s,re.I), file
+        assert not re.search(r'Attire and background digitally edited|class="foot-note"',s,re.I), file
         metas = {a.get('name') or a.get('property'): a.get('content') for a in doc.where('meta')}
         assert metas.get('viewport') == 'width=device-width, initial-scale=1'
         assert metas.get('robots') == ('noindex,follow' if file==ERROR else 'index,follow')
@@ -88,10 +88,34 @@ def check():
         assets={target_path(a['src']) for a in doc.where('img')}
         assets.update(target_path(a['href']) for a in doc.where('link') if a.get('rel') in ('stylesheet','icon'))
         # Count raw document + local page assets (not PDF downloads or cached reuse).
-        size=file.stat().st_size+sum(p.stat().st_size for p in assets)
+        size=file.stat().st_size+sum(p.stat().st_size for p in assets if p.name!='workflow.png')  # optional, lazy diagram in collapsed details
         assert size < 300_000, (file, size)
         print(f'PASS {file.relative_to(ROOT)}: HTML, links, SEO, privacy; {size/1024:.1f} KiB raw')
     assert len(set(titles))==len(set(descriptions))==len(PAGES)
+    from urllib.parse import urljoin
+    from zipfile import ZipFile
+    for name in ('SeedScout', 'RiskLens'):
+        route = '/' + name.lower() + '/'
+        app = ROOT / name.lower()
+        html = (app/'index.html').read_text()
+        assert not PRIVATE.search(html)
+        doc = Page(html)
+        assert [a['href'] for a in doc.where('link') if a.get('rel') == 'canonical'] == [DOMAIN+route]
+        for tag, attrs in doc.nodes:
+            for key in ('href', 'src'):
+                if attrs.get(key):
+                    url = urljoin(DOMAIN+route, attrs[key])
+                    if url.startswith(DOMAIN+'/'):
+                        assert target_path(url).is_file(), url
+        for path in app.glob('*.json'):
+            json.loads(path.read_text())
+        for suffix in ('PRD.md', 'Test-Guide.md'):
+            assert (app/(name+'-'+suffix)).stat().st_size > 500
+        assert '/api/duke' not in (app/'panel.js').read_text()
+        with ZipFile(next(app.glob('*-kit.zip'))) as kit:
+            assert kit.testzip() is None
+        print('PASS',name,'links, downloads and public configuration')
+    assert (ROOT/'assets/inference/wllama.wasm').read_bytes()[:4] == b'\0asm'
     career=PAGES[1].read_text()
     for a in ('duke-university.svg','goldman-sachs.svg','manipal-institute-emblem.png','formula-manipal.png'):
         assert a in career
@@ -102,6 +126,6 @@ def check():
     assert all(name in text for name in ('ABHILASH ANKOLA','Goldman Sachs','Duke University','Manipal Institute of Technology'))
     assert not PRIVATE.search(text), 'Possible private contact info in public PDF'
     print('PASS PDF: one page, searchable text, no phone or email')
-    print('PASS 5-page sitemap and Google verification; all four organization logos')
+    print('PASS 10-page sitemap and Google verification; all four organization logos')
 if __name__=='__main__':
     check()

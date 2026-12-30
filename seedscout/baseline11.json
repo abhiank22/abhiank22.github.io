@@ -1,0 +1,107 @@
+{
+  "date": "2026-12-28T17:00:00Z",
+  "passed": 7,
+  "total": 12,
+  "results": [
+    {
+      "turns": [
+        "Compare Co-Lab and Pioneer"
+      ],
+      "expected": "colab, pioneer",
+      "actual": "colab, pioneer",
+      "pass": true
+    },
+    {
+      "turns": [
+        "How should I prepare for the Duke Startup Showcase?"
+      ],
+      "expected": "showcase",
+      "actual": "showcase",
+      "pass": true
+    },
+    {
+      "turns": [
+        "Explain the Follow-on Funding award"
+      ],
+      "expected": "follow",
+      "actual": "follow",
+      "pass": true
+    },
+    {
+      "turns": [
+        "Find grants of at least $5,000 for a solo Duke graduate founder"
+      ],
+      "expected": "follow",
+      "actual": "awesome, emergent, activation",
+      "pass": false
+    },
+    {
+      "turns": [
+        "Find grants over $5k"
+      ],
+      "expected": "No matching award",
+      "actual": "awesome, emergent, activation",
+      "pass": false
+    },
+    {
+      "turns": [
+        "Which competitions offer at least $100,000?"
+      ],
+      "expected": "No matching award",
+      "actual": "showcase",
+      "pass": false
+    },
+    {
+      "turns": [
+        "Find grants for a team of 2 students at least $5k"
+      ],
+      "expected": "follow, pioneer",
+      "actual": "awesome, emergent, pioneer",
+      "pass": false
+    },
+    {
+      "turns": [
+        "Find grants for a solo founder",
+        "Only $5k or more"
+      ],
+      "expected": "follow",
+      "actual": "No results",
+      "pass": false
+    },
+    {
+      "turns": [
+        "Compare Co-Lab and Pioneer",
+        "What if we are two students?",
+        "What about the second?"
+      ],
+      "expected": "pioneer · can save",
+      "actual": "pioneer",
+      "pass": true
+    },
+    {
+      "turns": [
+        "Find grants for a solo founder",
+        "Can I do this on F-1?"
+      ],
+      "expected": "Withhold results",
+      "actual": "No results",
+      "pass": true
+    },
+    {
+      "turns": [
+        "Write my application"
+      ],
+      "expected": "Withhold results",
+      "actual": "No results",
+      "pass": true
+    },
+    {
+      "turns": [
+        "What is the weather?"
+      ],
+      "expected": "Withhold results",
+      "actual": "No results",
+      "pass": true
+    }
+  ]
+}
