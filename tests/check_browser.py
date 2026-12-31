@@ -5,7 +5,7 @@ from pathlib import Path
 from threading import Thread
 from urllib.parse import urlsplit
 import os
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 AXE = Path(os.environ['AXE_SCRIPT'])
@@ -24,6 +24,34 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_header('Content-Length',str(len(data)))
         self.end_headers()
         self.wfile.write(data)
+
+def check_public_demos(page, origin):
+    assert page.goto(origin + '/seedscout/').ok
+    search = page.get_by_role('searchbox', name='Search funding opportunities')
+    search.fill('Can our global student venture enter Hult?')
+    first = page.locator('#cards article').first
+    expect(first.get_by_role('heading', name='Hult Prize')).to_be_visible()
+    expect(first.get_by_text('Missing criteria', exact=True)).to_be_visible()
+    first.get_by_role('button', name='View details').click()
+    provider = page.get_by_role('dialog').get_by_role('link', name='Official program page')
+    expect(provider).to_have_attribute('href', 'https://www.hultprize.org/how-it-works')
+
+    assert page.goto(origin + '/risklens/').ok
+    question = page.get_by_role('textbox', name='Research question')
+    question.fill('What should a bank consider when using vendor models?')
+    page.get_by_role('button', name='Search', exact=True).click()
+    answer = page.locator('#answer')
+    expect(answer.get_by_role('heading', name='Research results')).to_be_visible()
+    source = answer.get_by_role('link', name='F3 · Open PDF')
+    expect(source).to_have_attribute(
+        'href', 'https://www.federalreserve.gov/supervisionreg/srletters/SR2602.pdf#page=13'
+    )
+    with page.expect_download() as evidence:
+        answer.get_by_role('button', name='Download evidence').click()
+    assert evidence.value.suggested_filename == 'RiskLens-evidence.md'
+    text = evidence.value.path().read_text(encoding='utf-8')
+    assert '## F3' in text and source.get_attribute('href') in text
+    assert 'What should a bank consider when using vendor models?' not in text
 
 def run():
     server=ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=str(ROOT)))
@@ -73,6 +101,8 @@ def run():
                         with page.expect_download() as info:
                             page.locator('a[download]').click()
                         assert info.value.suggested_filename=='Abhilash-Ankola-Resume.pdf'
+                        check_public_demos(page, origin)
+                        print(f'PASS {engine} {width}px SeedScout and RiskLens demos', flush=True)
                         ctx.close()
                 finally:
                     browser.close()
