@@ -16,7 +16,9 @@ function rankPrograms(rows,query,hideBlocked=false){
     const shared=[...terms].filter(w=>words.has(w));
     const exact=!!q&&text.includes(q);
     if(q&&!exact&&!shared.length)continue;
-    const score=shared.length+(exact?terms.size+1:0)+(q&&title.includes(q)?terms.size+2:0);
+    // Hult is a distinct program name even when the query separates it from "Prize".
+    const namedHult = p.id === 'hult' && terms.has('hult') ? 2 : 0;
+    const score=shared.length+(exact?terms.size+1:0)+(q&&title.includes(q)?terms.size+2:0)+namedHult;
     results.push({...row,score,shared});
   }
   return results.sort((a,b)=>b.score-a.score||a.rank-b.rank);
